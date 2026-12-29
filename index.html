@@ -201,12 +201,17 @@ main {
     box-shadow: 0 8px 25px #0879d533;
 }
 
+/* SHOW FULL GAME IMAGES */
+
 .gallery-card img {
     width: 100%;
     height: 190px;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    background: #080e1c;
     border-radius: 8px;
     display: block;
+    padding: 8px;
 }
 
 .gallery-card p {
@@ -427,6 +432,73 @@ main {
     transform: translateY(-8px) rotate(3deg) scale(1.04);
 }
 
+/* MULTIPLE FLYING HERTA */
+
+.flying-sticker {
+    position: fixed;
+    left: 0;
+    bottom: 20px;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    z-index: 9999;
+    pointer-events: none;
+    animation: hertaFly 3s linear forwards;
+    filter: drop-shadow(0 0 8px #1689e855);
+    will-change: transform;
+}
+
+@keyframes hertaFly {
+    0% {
+        transform: translateX(-180px) rotate(-10deg);
+    }
+
+    25% {
+        transform: translateX(25vw) rotate(10deg);
+    }
+
+    50% {
+        transform: translateX(50vw) rotate(-10deg);
+    }
+
+    75% {
+        transform: translateX(75vw) rotate(10deg);
+    }
+
+    100% {
+        transform: translateX(calc(100vw + 180px)) rotate(0deg);
+    }
+}
+
+/* KURU BUTTON */
+
+.kuru-button {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 10000;
+    padding: 12px 20px;
+    border: 1px solid var(--light-blue);
+    border-radius: 30px;
+    background: var(--card);
+    color: var(--light-blue);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 15px #1689e855;
+    transition: 0.3s;
+}
+
+.kuru-button:hover {
+    background: var(--blue);
+    color: white;
+    transform: scale(1.05);
+}
+
+.kuru-button:active {
+    transform: scale(0.95);
+}
+
 /* FOOTER */
 
 footer {
@@ -527,6 +599,17 @@ footer span {
     .contact-sticker {
         width: 190px;
         height: 190px;
+    }
+
+    .flying-sticker {
+        width: 110px;
+        height: 110px;
+    }
+
+    .kuru-button {
+        right: 12px;
+        bottom: 12px;
+        font-size: 11px;
     }
 }
 
@@ -825,8 +908,6 @@ footer span {
 
     <div class="contact-layout">
 
-        <!-- CONTACT INFORMATION -->
-
         <div class="contact-box">
 
             <div class="contact-item">
@@ -851,8 +932,6 @@ footer span {
 
         </div>
 
-        <!-- DECORATIVE STICKER -->
-
         <img
             src="https://i.ibb.co/7NVGLk8Q/6940bea1c932a1b3c461daed67bc729b.jpg"
             alt="Cute character sticker"
@@ -872,9 +951,22 @@ footer span {
     MADE WITH <span>💙</span>
 </footer>
 
-<!-- SCROLL ANIMATION -->
+<!-- KURU BUTTON -->
+
+<button
+    type="button"
+    class="kuru-button"
+    onclick="runSticker()"
+>
+    ✦ KURU KURU!
+</button>
+
+<!-- JAVASCRIPT -->
 
 <script>
+
+/* SECTION SCROLL ANIMATION */
+
 const sections = document.querySelectorAll('.section');
 
 const observer = new IntersectionObserver((entries) => {
@@ -890,8 +982,46 @@ const observer = new IntersectionObserver((entries) => {
 sections.forEach(section => {
     observer.observe(section);
 });
+
+/* MULTIPLE HERTA KURU */
+
+const HERTA_IMAGE =
+    "https://i.ibb.co/s9Qk78sK/4-IKybi5z-Uz6n-RGj19u-transparent.webp";
+
+function runSticker() {
+
+    const sticker = document.createElement("img");
+
+    sticker.src = HERTA_IMAGE;
+    sticker.alt = "Mini Herta";
+    sticker.className = "flying-sticker";
+
+    // Random độ cao
+    sticker.style.bottom =
+        (10 + Math.random() * 65) + "%";
+
+    // Random kích thước
+    const size = 110 + Math.random() * 50;
+
+    sticker.style.width = size + "px";
+    sticker.style.height = size + "px";
+
+    // Random tốc độ bay nhẹ
+    const duration = 2.5 + Math.random() * 1.5;
+
+    sticker.style.animationDuration = duration + "s";
+
+    // Thêm Herta mới vào trang
+    document.body.appendChild(sticker);
+
+    // Xóa Herta sau khi animation kết thúc
+    sticker.addEventListener("animationend", function() {
+        sticker.remove();
+    }, { once: true });
+
+}
+
 </script>
 
 </body>
 </html>
-
